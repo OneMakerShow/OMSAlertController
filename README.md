@@ -87,7 +87,7 @@ In Xcode:
    https://github.com/OneMakerShow/OMSAlertController.git
    ```
 
-3. Select the `develop` branch.
+3. Select **Up to Next Major Version** and enter `1.0.0` as the minimum version.
 4. Add the `OMSAlertController` library product to your application target.
 
 Import the library:
