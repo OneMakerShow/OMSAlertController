@@ -1,6 +1,6 @@
 //
-//  PMAlertAction.swift
-//  PMAlertController
+//  OMSAlertAction.swift
+//  OMSAlertController
 //
 //  Created by Paolo Musolino on 07/05/16.
 //  Copyright © 2018 Codeido. All rights reserved.
@@ -8,17 +8,17 @@
 
 import UIKit
 
-@objc public enum PMAlertActionStyle : Int {
+@objc public enum OMSAlertActionStyle : Int {
     
     case `default`
     case cancel
 }
 
-@objc open class PMAlertAction: UIButton {
+@objc open class OMSAlertAction: UIButton {
     
     fileprivate var action: (() -> Void)?
     
-    open var actionStyle : PMAlertActionStyle
+    open var actionStyle : OMSAlertActionStyle
     
     open var separator = UIImageView()
     
@@ -27,11 +27,11 @@ import UIKit
         super.init(frame: CGRect.zero)
     }
     
-    @objc public convenience init(title: String?, style: PMAlertActionStyle, action: (() -> Void)? = nil){
+    @objc public convenience init(title: String?, style: OMSAlertActionStyle, action: (() -> Void)? = nil){
         self.init()
         
         self.action = action
-        self.addTarget(self, action: #selector(PMAlertAction.tapped(_:)), for: .touchUpInside)
+        self.addTarget(self, action: #selector(OMSAlertAction.tapped(_:)), for: .touchUpInside)
         
         self.setTitle(title, for: UIControl.State())
         self.titleLabel?.font = UIFont(name: "Avenir-Heavy", size: 17)
@@ -46,7 +46,7 @@ import UIKit
         fatalError("init(coder:) has not been implemented")
     }
     
-    @objc func tapped(_ sender: PMAlertAction) {
+    @objc func tapped(_ sender: OMSAlertAction) {
         //Action need to be fired after alert dismiss
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
             self?.action?()

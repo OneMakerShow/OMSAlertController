@@ -1,6 +1,6 @@
 //
-//  PMAlertController.swift
-//  PMAlertController
+//  OMSAlertController.swift
+//  OMSAlertController
 //
 //  Created by Paolo Musolino on 07/05/16.
 //  Copyright © 2018 Codeido. All rights reserved.
@@ -8,12 +8,12 @@
 
 import UIKit
 
-@objc public enum PMAlertControllerStyle : Int {
+@objc public enum OMSAlertControllerStyle : Int {
     case alert // The alert will adopt a width of 270 (like UIAlertController).
     case walkthrough //The alert will adopt a width of the screen size minus 18 (from the left and right side). This style is designed to accommodate localization, push notifications and more.
 }
 
-@objc open class PMAlertController: UIViewController {
+@objc open class OMSAlertController: UIViewController {
     
     // MARK: Properties
     @IBOutlet weak open var alertMaskBackground: UIImageView!
@@ -60,7 +60,7 @@ import UIKit
     
     
     //MARK: - Initialiser
-    @objc public convenience init(title: String?, description: String?, image: UIImage?, style: PMAlertControllerStyle) {
+    @objc public convenience init(title: String?, description: String?, image: UIImage?, style: OMSAlertControllerStyle) {
         self.init()
         guard let nib = loadNibAlertController(), let unwrappedView = nib[0] as? UIView else { return }
         self.view = unwrappedView
@@ -94,7 +94,7 @@ import UIKit
     }
     
     //MARK: - Actions
-    @objc open func addAction(_ alertAction: PMAlertAction){
+    @objc open func addAction(_ alertAction: OMSAlertAction){
         alertActionStackView.addArrangedSubview(alertAction)
         
         if alertActionStackView.arrangedSubviews.count > 2 || hasTextFieldAdded(){
@@ -106,10 +106,10 @@ import UIKit
             alertActionStackView.axis = .horizontal
         }
         
-        alertAction.addTarget(self, action: #selector(PMAlertController.dismissAlertController(_:)), for: .touchUpInside)
+        alertAction.addTarget(self, action: #selector(OMSAlertController.dismissAlertController(_:)), for: .touchUpInside)
     }
     
-    @objc fileprivate func dismissAlertController(_ sender: PMAlertAction){
+    @objc fileprivate func dismissAlertController(_ sender: OMSAlertAction){
         self.animateDismissWithGravity(sender.actionStyle)
         self.dismiss(animated: true, completion: nil)
     }
@@ -152,31 +152,17 @@ import UIKit
         alertView.layer.shadowOpacity = 0.3
     }
     
-    @objc fileprivate func loadNibAlertController() -> [AnyObject]?{
-        let podBundle = Bundle(for: self.classForCoder)
-        
-        if let bundleURL = podBundle.url(forResource: "PMAlertController", withExtension: "bundle"){
-            
-            if let bundle = Bundle(url: bundleURL) {
-                return bundle.loadNibNamed("PMAlertController", owner: self, options: nil) as [AnyObject]?
-            }
-            else {
-                assertionFailure("Could not load the bundle")
-            }
-            
-        }
-        else if let nib = podBundle.loadNibNamed("PMAlertController", owner: self, options: nil) as [AnyObject]?{
-            return nib
-        }
-        else{
-            assertionFailure("Could not create a path to the bundle")
-        }
-        return nil
+    @objc fileprivate func loadNibAlertController() -> [AnyObject]? {
+        return Bundle.module.loadNibNamed(
+            "OMSAlertController",
+            owner: self,
+            options: nil
+        ) as [AnyObject]?
     }
     
     //MARK: - Animations
     
-    @objc fileprivate func animateDismissWithGravity(_ style: PMAlertActionStyle){
+    @objc fileprivate func animateDismissWithGravity(_ style: OMSAlertActionStyle){
         if gravityDismissAnimation == true{
             var radian = Double.pi
             if style == .default {
@@ -231,7 +217,7 @@ import UIKit
     }
 }
 
-extension PMAlertController: UITextFieldDelegate {
+extension OMSAlertController: UITextFieldDelegate {
     public func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         textField.resignFirstResponder()
         
