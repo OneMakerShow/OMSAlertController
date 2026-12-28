@@ -1,0 +1,24 @@
+{
+  "configurations" : [
+    {
+      "id" : "AA7F04CD-770F-4A1C-B061-DB86B71F389A",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "OMSAlertControllerTests",
+        "name" : "OMSAlertControllerTests"
+      }
+    }
+  ],
+  "version" : 1
+}

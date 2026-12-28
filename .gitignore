@@ -1,4 +1,3 @@
-
 # macOS
 .DS_Store
 
@@ -12,7 +11,14 @@ build/
 
 # Swift Package Manager
 .build/
-.swiftpm/
+.swiftpm/*
+!.swiftpm/xcode/
+.swiftpm/xcode/*
+!.swiftpm/xcode/xcshareddata/
+.swiftpm/xcode/xcshareddata/*
+!.swiftpm/xcode/xcshareddata/xcschemes/
+.swiftpm/xcode/xcshareddata/xcschemes/*
+!.swiftpm/xcode/xcshareddata/xcschemes/OMSAlertController.xcscheme
 
 # Carthage
 Carthage/
