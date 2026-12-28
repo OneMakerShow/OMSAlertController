@@ -1,3 +1,18 @@
+
+# macOS
+.DS_Store
+
+# Xcode user-specific settings
+xcuserdata/
 *.xcbkptlist
-PMAlertController.xcodeproj/project.xcworkspace/xcuserdata
+
+# Xcode build artifacts
+DerivedData/
+build/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Carthage
 Carthage/
